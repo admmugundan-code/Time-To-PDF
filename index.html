@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free online PDF tools. Merge, split, compress, rotate, convert images, add watermarks and more.">
+<title>TIME TO PDF — Free Online PDF Tools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-icon">T</span><span>TIME TO <b>PDF</b></span></a>
+  <nav><a href="#tools">PDF Tools</a><a href="#how">How it works</a><a href="#faq">FAQ</a></nav>
+  <a class="header-cta" href="#tools">Start for free <span>→</span></a>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="dot"></span> SIMPLE · FAST · FREE</div>
+    <h1>Everything you need<br>to work with <em>PDFs.</em></h1>
+    <p>Make your documents easier to manage. Convert, organize and improve PDF files in just a few clicks.</p>
+    <a class="primary-btn" href="#tools">Explore PDF tools <span>→</span></a>
+    <div class="trust"><span>✓ No sign-up</span><span>✓ Browser-based tools</span><span>✓ Free to use</span></div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="paper paper-back"></div><div class="paper paper-front"><div class="pdf-mark">PDF</div><div class="paper-line long"></div><div class="paper-line"></div><div class="paper-line short"></div><div class="paper-chart"><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="float-badge">✦ Ready in seconds</div>
+  </div>
+</section>
+
+<section class="ad-wrap" aria-label="Advertisement">
+  <div class="ad-label">ADVERTISEMENT</div>
+  <div class="ad-slot" id="ad-top">Advertisement space</div>
+</section>
+
+<section class="tools-section" id="tools">
+  <div class="section-heading"><div><div class="eyebrow">YOUR DOCUMENT TOOLKIT</div><h2>What would you like to do?</h2><p>Choose a tool to get started. Your files stay on your device.</p></div><div class="search-wrap"><span>⌕</span><input id="toolSearch" placeholder="Search tools..." aria-label="Search tools"></div></div>
+  <div class="tool-grid" id="toolGrid">
+    <button class="tool-card" data-tool="merge"><span class="tool-icon purple">▤</span><b>Merge PDF</b><small>Combine multiple PDFs into one</small></button>
+    <button class="tool-card" data-tool="split"><span class="tool-icon orange">✂</span><b>Split PDF</b><small>Extract a range of pages</small></button>
+    <button class="tool-card" data-tool="compress"><span class="tool-icon green">⇣</span><b>Compress PDF</b><small>Reduce file size by rasterizing</small></button>
+    <button class="tool-card" data-tool="rotate"><span class="tool-icon blue">↻</span><b>Rotate PDF</b><small>Rotate all or selected pages</small></button>
+    <button class="tool-card" data-tool="delete"><span class="tool-icon red">▣</span><b>Delete pages</b><small>Remove unwanted pages</small></button>
+    <button class="tool-card" data-tool="images"><span class="tool-icon pink">▧</span><b>Images to PDF</b><small>Turn JPG or PNG into a PDF</small></button>
+    <button class="tool-card" data-tool="jpg"><span class="tool-icon yellow">▧</span><b>PDF to JPG</b><small>Convert PDF pages to images</small></button>
+    <button class="tool-card" data-tool="extract"><span class="tool-icon teal">⇱</span><b>Extract pages</b><small>Save selected pages as a PDF</small></button>
+    <button class="tool-card" data-tool="watermark"><span class="tool-icon purple">◈</span><b>Add watermark</b><small>Stamp text across your PDF</small></button>
+    <button class="tool-card" data-tool="numbers"><span class="tool-icon blue">№</span><b>Page numbers</b><small>Add page numbers to a PDF</small></button>
+    <button class="tool-card" data-tool="reorder"><span class="tool-icon orange">☷</span><b>Reorder pages</b><small>Change the order of pages</small></button>
+    <button class="tool-card" data-tool="office"><span class="tool-icon green">▤</span><b>Word / Excel to PDF</b><small>Use your device's print-to-PDF</small></button>
+  </div>
+</section>
+
+<section class="workspace" id="workspace" hidden>
+  <div class="workspace-head"><div><div class="eyebrow">PDF WORKSPACE</div><h2 id="toolTitle">Choose a tool</h2><p id="toolDescription">Select your file to begin.</p></div><button class="text-btn" id="closeWorkspace">✕ Close</button></div>
+  <div class="work-panel">
+    <div class="dropzone" id="dropzone"><div class="upload-icon">↑</div><h3>Choose your file(s)</h3><p>Drag and drop files here, or browse your device</p><input type="file" id="fileInput" multiple accept=".pdf,image/png,image/jpeg"><button class="secondary-btn" id="browseBtn">Browse files</button><small id="fileHint">PDF files supported</small></div>
+    <div id="options" class="options"></div>
+    <div class="file-list" id="fileList"></div>
+    <div class="action-row"><span id="status" role="status">Your files are processed in this browser.</span><button class="primary-btn" id="runBtn" disabled>Process PDF →</button></div>
+    <a id="downloadLink" class="download-link" hidden>Download your file</a>
+  </div>
+</section>
+
+<section class="ad-wrap lower-ad"><div class="ad-label">ADVERTISEMENT</div><div class="ad-slot" id="ad-bottom">Advertisement space</div></section>
+<section class="how-section" id="how"><div class="eyebrow">MADE TO BE SIMPLE</div><h2>Three steps. That's it.</h2><div class="steps"><div><span>01</span><h3>Choose a tool</h3><p>Select the PDF task you want to complete.</p></div><div><span>02</span><h3>Add your files</h3><p>Select files from your device. No account needed.</p></div><div><span>03</span><h3>Download</h3><p>Process your document and save the result.</p></div></div></section>
+<section class="privacy"><div class="privacy-icon">⌑</div><div><h3>Your files are yours.</h3><p>PDF processing happens locally in your browser for the tools on this page. Files are not sent to a TIME TO PDF server. Avoid using public or shared devices for sensitive documents.</p></div></section>
+<section class="faq" id="faq"><div class="eyebrow">GOOD TO KNOW</div><h2>Frequently asked questions</h2>
+<details><summary>Is TIME TO PDF free?</summary><p>Yes. The tools on this starter website are free to use. The site may display advertisements.</p></details>
+<details><summary>Are my files uploaded?</summary><p>The PDF operations on this page run in your browser. Your selected files are not uploaded to a TIME TO PDF server.</p></details>
+<details><summary>How does PDF compression work?</summary><p>The compression tool renders each page as an image and rebuilds the PDF. This can reduce file size, but it may lower quality and remove selectable text. Keep your original file.</p></details>
+<details><summary>Can I convert Word or Excel files?</summary><p>Open the document in Microsoft Word, Excel or a compatible app, then choose Print or Export and select Save as PDF. Direct Office conversion is not included in this starter version.</p></details>
+</section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-icon">T</span><span>TIME TO <b>PDF</b></span></a><p>Simple tools for everyday documents.</p><div><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></div><small>© <span id="year"></span> TIME TO PDF. All rights reserved.</small></footer>
+<script src="app.js"></script>
+</body></html>
